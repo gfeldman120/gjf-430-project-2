@@ -1,0 +1,40 @@
+@use 'other';
+
+$contrastColor: green;
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0; 
+}
+
+#app {
+  width: 50%;
+  margin: 0 auto;
+  text-align: center; 
+
+  div {
+    margin-top: 50px; 
+
+    h1 {
+      color: $contrastColor;
+    }
+
+    ul {
+      width: 200px;
+      margin: 0 auto;
+      text-align: left; 
+
+      li {
+        margin-top: 10px;
+        word-break: break-all;
+        font-size: 1.1em; 
+      }
+    }
+
+    h2 i {
+      color: slategrey; 
+    }
+  }
+}

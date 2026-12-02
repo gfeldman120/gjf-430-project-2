@@ -1,0 +1,7 @@
+@use 'other';
+
+$borderColor: black;
+
+div {
+    border: 1px solid $borderColor;
+}

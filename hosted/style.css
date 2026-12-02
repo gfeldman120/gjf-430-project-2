@@ -1,8 +1,8 @@
-div {
-    border: 1px solid black;
+img {
+  max-height: 300px;
+  max-width: 300px;
 }
 
-img {
-    max-height: 300px;
-    max-width: 300px;
+div {
+  border: 1px solid black;
 }

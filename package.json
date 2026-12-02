@@ -7,6 +7,8 @@
     "webpack": "webpack",
     "webpackWatch": "webpack watch",
     "nodemon": "nodemon -e js,html,css --watch ./server --watch ./hosted ./server/app.js",
+    "buildSass": "gulp sassTask",
+    "watch": "gulp watch",
     "start": "node ./server/app.js",
     "pretest": "eslint ./server --fix",
     "test": "echo \"Tests complete\"",
@@ -29,11 +31,14 @@
     "express-fileupload": "^1.6.0",
     "express-handlebars": "^8.0.1",
     "express-session": "^1.18.2",
+    "gulp-eslint-new": "^2.6.2",
+    "gulp-sass": "^6.0.1",
     "helmet": "^8.1.0",
     "mongoose": "^8.19.3",
     "redis": "^5.9.0",
     "serve-favicon": "^2.5.1",
-    "underscore": "^1.13.7"
+    "underscore": "^1.13.7",
+    "webpack-stream": "^7.0.0"
   },
   "devDependencies": {
     "@babel/core": "^8.1.0",
@@ -42,9 +47,11 @@
     "babel-loader": "^10.1.1",
     "eslint": "^10.0.0",
     "globals": "^17.3.0",
+    "gulp": "^5.0.1",
     "nodemon": "^3.1.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
     "webpack": "^5.102.1",
     "webpack-cli": "^6.0.1"
   }
