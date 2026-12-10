@@ -40,7 +40,7 @@ const serverTask = (done) => {
 const watch = (done) => {
     gulp.watch('./scss', { ignoreInitial: false }, sassTask);
     gulp.watch(['./client/*.js', './client/*.jsx'], { ignoreInitial: false }, jsTask);
-    gulp.watch('./server/**/*.js', { ignoreInitial: false }, gulp.series(lintTask, serverTask));
+    // gulp.watch('./server/**/*.js', { ignoreInitial: false }, gulp.series(lintTask, serverTask)); // Handled by Nodemon
     done();
 };
 
