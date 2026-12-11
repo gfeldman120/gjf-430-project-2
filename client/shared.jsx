@@ -60,7 +60,7 @@ const PictureList = (props) => {
 // Link to the main page, reused across both navigation bar versions
 const HomeLink = (props) => {
     return (
-        <div className="navlink"><a href="/mainPage">Home</a></div>
+        <a className="navlink" href="/mainPage">Home</a>
     );
 }
 
@@ -130,14 +130,14 @@ const Navigation = (props) => {
                 <HomeLink/>
                 {isPremium === false && (
                     // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                    <div className="navlink"><button type="button" onClick={() => handleMakePremium(setPremium)}>Upgrade to Premium</button></div>
+                    <button type="button" className="navlink" onClick={() => handleMakePremium(setPremium)}>Upgrade to Premium</button>
                 )}
                 {isPremium === true && (
                     // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                    <p>(Using Premium Account)</p>
+                    <p id="usingPremiumLabel">(Using Premium Account)</p>
                 )}
-                <div className="navlink"><a href="/accountPage">Account</a></div>
-                <div className="navlink"><a href="/logout">Log out</a></div>
+                <a className="navlink" href="/accountPage">Account</a>
+                <a className="navlink" href="/logout">Log out</a>
             </nav>
         );
     }
@@ -145,7 +145,7 @@ const Navigation = (props) => {
         return (
             <nav className="navigation">
                 <HomeLink/>
-                <div className="navlink"><a id="loginButton" href="/loginPage">Login/Signup</a></div>
+                <a className="navlink" id="loginButton" href="/loginPage">Login/Signup</a>
             </nav>
         );
     }

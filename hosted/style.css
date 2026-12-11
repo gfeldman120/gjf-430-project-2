@@ -13,14 +13,38 @@ body {
   padding: 0;
   display: grid;
   min-height: 100vh;
-  grid-template-columns: 300px auto;
-  grid-template-rows: 150px 1fr;
+  max-height: 100vh;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: auto 1fr;
   grid-template-areas: "navigation navigation" "sidebar content";
 }
 #application .navigation {
   grid-area: navigation;
   display: flex;
   flex-direction: row;
+  column-gap: 20px;
+}
+#application .navigation .navlink {
+  border: 1px solid black;
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border-radius: 5px;
+  padding: 10px;
+  text-decoration: none;
+}
+#application .navigation .navlink:hover {
+  background-color: rgb(200, 200, 200);
+}
+#application .navigation .navlink:focus {
+  background-color: rgb(175, 175, 175);
+}
+#application .navigation :nth-child(2) {
+  margin-left: auto;
+}
+#application .navigation #usingPremiumLabel {
+  padding: 10px 0 10px 0;
+  margin: 0 0 0 auto;
+  text-align: center;
 }
 #application .sidebar {
   grid-area: sidebar;
@@ -29,6 +53,7 @@ body {
 }
 #application .content {
   grid-area: content;
+  overflow-y: scroll;
 }
 #application .navigation, #application .sidebar, #application .content {
   padding: 20px;

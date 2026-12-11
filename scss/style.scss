@@ -2,6 +2,12 @@
 
 $borderColor: black;
 
+// Base button colors
+$buttonTextColor: rgb(0, 0, 0);
+$buttonBackgroundColor: rgb(255, 255, 255);
+$buttonHoverColor: rgb(200, 200, 200);
+$buttonClickColor: rgb(175, 175, 175);
+
 body {
     margin: 0;
     padding: 0;
@@ -12,8 +18,9 @@ body {
     padding: 0;
     display: grid;
     min-height: 100vh;
-    grid-template-columns: 300px auto;
-    grid-template-rows: 150px 1fr;
+    max-height: 100vh;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
         "navigation navigation"
         "sidebar content";
@@ -22,6 +29,34 @@ body {
         grid-area: navigation;
         display: flex;
         flex-direction: row;
+        column-gap: 20px;
+
+        .navlink {
+            border: 1px solid black;
+            background-color: $buttonBackgroundColor;
+            color: $buttonTextColor;
+            border-radius: 5px;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .navlink:hover {
+            background-color: $buttonHoverColor;
+        }
+
+        .navlink:focus {
+            background-color: $buttonClickColor;
+        }
+
+        :nth-child(2) {
+            margin-left: auto;
+        }
+
+        #usingPremiumLabel {
+            padding: 10px 0 10px 0;
+            margin: 0 0 0 auto;
+            text-align: center;
+        }
     }
 
     .sidebar {
@@ -32,6 +67,7 @@ body {
 
     .content {
         grid-area: content;
+        overflow-y: scroll;
     }
 
     .navigation, .sidebar, .content {
