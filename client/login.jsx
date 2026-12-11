@@ -45,7 +45,7 @@ const handleSignup = (e) => {
 // Window used to login
 const LoginWindow = (props) => {
     return (
-        <div>
+        <div className="content">
             <form id="loginForm" name="loginForm" onSubmit={handleLogin} action="/login" method="POST" className="mainForm">
                 <label htmlFor="user">Username: </label>
                 <input id="user" type="text" name="username" placeholder="username"/>
@@ -61,7 +61,7 @@ const LoginWindow = (props) => {
 // Window used to sign up
 const SignupWindow = (props) => {
     return (
-        <div>
+        <div className="content">
             <form id="signupForm" name="signupForm" onSubmit={handleSignup} action="/signup" method="POST" className="mainForm">
                 <label htmlFor="user">Username: </label>
                 <input id="user" type="text" name="username" placeholder="username"/>

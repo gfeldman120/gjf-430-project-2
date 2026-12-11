@@ -94,6 +94,7 @@ const handleLike = async (id, setLiked, setLikesCount, setIsLiking) => {
             body: JSON.stringify({ _id: id }),
         });
         const data = await response.json();
+        shared.handleJSONOutput(data);
         setLiked(data.liked);
         setLikesCount(prev => data.liked ? prev + 1 : prev - 1);
     } catch (err) {
@@ -160,7 +161,7 @@ const PictureDetails = (props) => {
                     setLiked(likedData.liked);
                 }
             } catch {
-                console.log("Error loading picture");
+                shared.handleError("Error loading picture!");
             }
         };
         getPicture();
@@ -217,10 +218,14 @@ const ListApp = () => {
     };
 
     return (
-        <div>
-            <PictureSearch triggerReload={triggerReload}/>
-            <shared.PictureList url={"/getPictures"} root={root} searchParams={searchParams} reload={reload} Details={PictureDetails}/>
-        </div>
+        <>
+            <div className="sidebar">
+                <PictureSearch triggerReload={triggerReload}/>
+            </div>
+            <div className="content">
+                <shared.PictureList url={"/getPictures"} root={root} searchParams={searchParams} reload={reload} Details={PictureDetails}/>
+            </div>
+        </>
     );
 }
 

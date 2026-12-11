@@ -80,13 +80,14 @@ const handlePictureCreation = async (e, onPictureCreated) => {
             body: formData,
         });
         const data = await response.json();
+        shared.handleJSONOutput(data);
         if(data && response.ok) {
             console.log("Picture created");
             onPictureCreated();
             e.target.reset;
         }
     } catch(err) {
-        console.log("Error making picture");
+        shared.handleError("Error making picture!");
     }
 };
 
@@ -207,6 +208,7 @@ const handleAccountPictureEdit = async (e, id, description, tagsInput, isPublic,
             })
         });
         const data = await response.json();
+        shared.handleJSONOutput(data);
         if(!response.ok) {
             throw new Error("Something went wrong!");
         }
@@ -242,6 +244,8 @@ const handleDelete = async (id, deleting, setDeleting) => {
         if(!response.ok) {
             throw new Error("Something went wrong!");
         }
+        const data = await response.json();
+        shared.handleJSONOutput(data);
         shared.renderPage(root, <AccountListApp/>);
     } catch (err) {
         shared.handleError('Error deleting picture!');
@@ -271,12 +275,13 @@ const AccountPictureDetails = (props) => {
                         'Content-Type': 'application/json',
                     },
                 });
-                const data = await response.json();
                 if(!response.ok) {
                     throw new Error("Something went wrong!");
                 }
-                setPicture(data);
+                const data = await response.json();
+                shared.handleJSONOutput(data);
                 // Fill form fields with data
+                setPicture(data);
                 setDescription(data.description || '');
                 setTagsInput((data.tags || []).join(', '));
                 setIsPublic(data.public);
@@ -338,13 +343,17 @@ const AccountListApp = () => {
     };
 
     return (
-        <div>
-            <MakeImageWindow onPictureCreated={triggerReload}/>
-            <ChangePasswordWindow/>
-            <DeleteAccountWindow/>
-            <AccountPictureSearch triggerReload={triggerReload}/>
-            <shared.PictureList url={"/getMyPictures"} root={root} searchParams={searchParams} reload={reload} Details={AccountPictureDetails}/>
-        </div>
+        <>
+            <div className="sidebar">
+                <AccountPictureSearch triggerReload={triggerReload}/>
+                <MakeImageWindow onPictureCreated={triggerReload}/>
+                <ChangePasswordWindow/>
+                <DeleteAccountWindow/>
+            </div>
+            <div className="content">
+                <shared.PictureList url={"/getMyPictures"} root={root} searchParams={searchParams} reload={reload} Details={AccountPictureDetails}/>
+            </div>
+        </>
     );
 }
 

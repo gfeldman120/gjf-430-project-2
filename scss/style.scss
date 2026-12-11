@@ -2,6 +2,40 @@
 
 $borderColor: black;
 
-div {
-    border: 1px solid $borderColor;
+body {
+    margin: 0;
+    padding: 0;
+}
+
+#application {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 300px auto;
+    grid-template-rows: 150px 1fr;
+    grid-template-areas:
+        "navigation navigation"
+        "sidebar content";
+
+    .navigation {
+        grid-area: navigation;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .sidebar {
+        grid-area: sidebar;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .content {
+        grid-area: content;
+    }
+
+    .navigation, .sidebar, .content {
+        padding: 20px;
+        border: 1px solid $borderColor;
+    }
 }

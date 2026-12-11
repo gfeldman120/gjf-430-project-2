@@ -20,6 +20,7 @@ const PictureList = (props) => {
                 throw new Error('Failed to load pictures');
             }
             const data = await response.json();
+            handleJSONOutput(data);
             setPictures(data);
             setLoading(false);
         };
@@ -50,7 +51,7 @@ const PictureList = (props) => {
     ));
 
     return (
-        <div>
+        <div id="pictureList">
             {pictureList}
         </div>
     );
@@ -73,6 +74,7 @@ const handleMakePremium = async (setPremium) => {
             },
         });
         const data = await response.json();
+        handleJSONOutput(data);
         if (!response.ok) {
             throw new Error("Something went wrong!");
         }
@@ -124,7 +126,7 @@ const Navigation = (props) => {
     if(loggedIn) {
         // Only show premium button if not already premium
         return (
-            <nav>
+            <nav className="navigation">
                 <HomeLink/>
                 {isPremium === false && (
                     // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
@@ -141,7 +143,7 @@ const Navigation = (props) => {
     }
     else {
         return (
-            <nav>
+            <nav className="navigation">
                 <HomeLink/>
                 <div className="navlink"><a id="loginButton" href="/loginPage">Login/Signup</a></div>
             </nav>
@@ -161,11 +163,11 @@ const MessageBox = () => {
 // Display a page: Surround content with elements found on every page (but not part of handlebars due to these elements being dynamic in some way)
 const Page = (props) => {
     return (
-        <div>
+        <>
             <Navigation/>
             {props.content}
             <MessageBox/>
-        </div>
+        </>
     );
 }
 
@@ -174,9 +176,24 @@ const renderPage = (root, content) => {
     root.render(<Page content={content}/>);
 }
 
+// Based on what the inputed JSON contains, print either an error or message
+const handleJSONOutput = (json) => {
+    if (json.error) {
+        return handleError(json.error);
+    }
+    else if (json.message) {
+        return handleMessage(json.message);
+    }
+}
+
 // Show a message in the style of an error
 const handleError = (message) => {
     showMessage(message, "#FFB3B3")
+}
+
+// Show a standard message
+const handleMessage = (message) => {
+    showMessage(message, "#dcffd3")
 }
 
 // Make a message appear to the user for 5 seconds
@@ -231,6 +248,8 @@ const sendPost = async (url, data, handler) => {
 export {
     PictureList,
     renderPage,
+    handleJSONOutput,
     handleError,
+    handleMessage,
     sendPost,
 }
