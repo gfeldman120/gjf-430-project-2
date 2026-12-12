@@ -202,15 +202,25 @@ let messageTimeout;
 const showMessage = (message, color) => {
     const messageBox = document.getElementById('messageBox');
     const messageBoxMessage = document.getElementById('messageBoxMessage');
+    // Do nothing without a message
     if (!messageBox || !messageBoxMessage) return;
-    messageBox.style.backgroundColor = color;
     // If error timeout exists, stop it >> Show the block, wait 5 seconds, hide it
     clearTimeout(messageTimeout);
+    // Set properties
+    messageBox.style.backgroundColor = color;
     messageBoxMessage.textContent = message;
     messageBox.style.display = 'block';
+    // Reset animation and begin again
+    messageBox.classList.remove('visible');
+    // Need 2, wouldn't work with only 1
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            messageBox.classList.add('visible');
+        });
+    });
     messageTimeout = setTimeout(() => {
-        messageBox.style.display = 'none';
-    }, 5000);
+        messageBox.classList.remove('visible');
+    }, 3000);
 }
 
 // Send a generic POST request based on inputs, allows for redirects & display of errors

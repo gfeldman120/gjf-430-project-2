@@ -37,7 +37,7 @@ body {
         column-gap: 20px;
 
         .navlink {
-            border: 1px solid black;
+            border: 1px solid $borderColor;
             background-color: $buttonBackgroundColor;
             color: $buttonTextColor;
             border-radius: 5px;
@@ -106,7 +106,7 @@ label {
 }
 
 input, select, button, textarea {
-    border: 1px solid black;
+    border: 1px solid $borderColor;
     background-color: $buttonBackgroundColor;
     color: $buttonTextColor;
     border-radius: 5px;
@@ -130,4 +130,30 @@ textarea {
     resize: none;
     overflow-y: scroll;
     min-height: 5em;
+}
+
+#messageBox {
+    position: fixed;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    width: auto;
+    height: auto;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-weight: bold;
+
+    p {
+        padding: 10px 40px 10px 40px;
+    }
+
+    // Animation
+    display: block;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    &.visible {
+        opacity: 1;
+    }
 }

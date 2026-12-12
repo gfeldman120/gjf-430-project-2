@@ -60,8 +60,8 @@ const ChangePasswordWindow = () => {
         <div>
             <form id="changePasswordForm" name="changePasswordForm" onSubmit={handleChangePassword} action="/changePassword">
                 <h1>Change Password</h1>
-                <label htmlFor="pass">Password: </label>
-                <input id="pass" type="password" name="pass" placeholder="Password"/>
+                <label htmlFor="pass">Current password: </label>
+                <input id="pass" type="password" name="pass" placeholder="Current password"/>
                 <label htmlFor="newPass">New password: </label>
                 <input id="newPass" type="password" name="newPass" placeholder="New password"/>
                 <label htmlFor="newPass2">Retype new password: </label>
@@ -106,7 +106,7 @@ const MakePictureWindow = (props) => {
                 <label htmlFor="pictureDescription">Description</label>
                 <textarea id="pictureDescription" name="description" placeholder="Description of picture"/>
                 <label htmlFor="pictureTags">Tags (comma-separated)</label>
-                <input id="pictureTags" name="tags" type="text"/>
+                <input id="pictureTags" name="tags" type="text" placeholder="Tags, separated by commas"/>
                 <input className="formSubmit" type="submit" value="Upload picture"/>
             </form>
         </div>

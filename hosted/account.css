@@ -103,3 +103,28 @@ textarea {
   overflow-y: scroll;
   min-height: 5em;
 }
+
+#messageBox {
+  position: fixed;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  width: auto;
+  height: auto;
+  border: 1px solid black;
+  border-radius: 5px;
+  font-weight: bold;
+}
+#messageBox p {
+  padding: 10px 40px 10px 40px;
+}
+#messageBox {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+#messageBox.visible {
+  opacity: 1;
+}
