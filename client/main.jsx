@@ -52,24 +52,25 @@ const PictureSearch = (props) => {
                 name="pictureSearch"
                 className="pictureSearch"
             >
-                <label htmlFor="pictureName">Name: </label>
+                <h1 id="searchTitle">Search</h1>
+                <label htmlFor="pictureName">Name</label>
                 <input id="pictureName" type="text" name="name" placeholder="Picture name"/>
-                <label htmlFor="pictureUsername">Poster's username: </label>
-                <input id="pictureUsername" type="text" name="username" placeholder="Picture username"/>
-                <label htmlFor="pictureTags">Tags: </label>
+                <label htmlFor="pictureUsername">Poster's username</label>
+                <input id="pictureUsername" type="text" name="username" placeholder="Poster's username"/>
+                <label htmlFor="pictureTags">Tags</label>
                 <input id="pictureTags" type="text" name="tags" placeholder="Tags, separated by commas"/>
-                <label htmlFor="pictureMinLikes">Minimum Likes: </label>
+                <label htmlFor="pictureMinLikes">Minimum Likes</label>
                 <input id="pictureMinLikes" type="number" min="0" name="minLikes"/>
-                <label htmlFor="pictureDate">Date: </label>
+                <label htmlFor="pictureDate">Date</label>
                 <input id="pictureDate" type="date" name="date"/>
-                <label htmlFor="pictureDateFilter">Filter: </label>
+                <label htmlFor="pictureDateFilter">Date Filter</label>
                 <select id="pictureDateFilter" name="dateFilter">
                     <option value="">No Date Filter</option>
                     <option value="same">Same Date</option>
                     <option value="before">Before Date</option>
                     <option value="after">After Date</option>
                 </select>
-                <label htmlFor="pictureOrder">Order: </label>
+                <label htmlFor="pictureOrder">Order</label>
                 <select id="pictureOrder" name="order">
                     <option value="dateDescending">Date, Descending</option>
                     <option value="dateAscending">Date, Ascending</option>

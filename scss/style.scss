@@ -1,5 +1,3 @@
-@use 'other';
-
 $borderColor: black;
 
 // Base button colors
@@ -7,6 +5,13 @@ $buttonTextColor: rgb(0, 0, 0);
 $buttonBackgroundColor: rgb(255, 255, 255);
 $buttonHoverColor: rgb(200, 200, 200);
 $buttonClickColor: rgb(175, 175, 175);
+$normalFont: Arial, Helvetica, sans-serif;
+$formFontSize: 0.8rem;
+$navFontSize: 1.0rem;
+
+* {
+    font-family: $normalFont;
+}
 
 body {
     margin: 0;
@@ -38,18 +43,20 @@ body {
             border-radius: 5px;
             padding: 10px;
             text-decoration: none;
-        }
+            font-size: $navFontSize;
 
-        .navlink:hover {
-            background-color: $buttonHoverColor;
-        }
+            &:hover {
+                background-color: $buttonHoverColor;
+                cursor: pointer;
+            }
 
-        .navlink:focus {
-            background-color: $buttonClickColor;
-        }
+            &:active {
+                background-color: $buttonClickColor;
+            }
 
-        :nth-child(2) {
-            margin-left: auto;
+            &:nth-child(2) {
+                margin-left: auto;
+            }
         }
 
         #usingPremiumLabel {
@@ -62,7 +69,8 @@ body {
     .sidebar {
         grid-area: sidebar;
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
+        overflow-y: scroll;
     }
 
     .content {
@@ -74,4 +82,52 @@ body {
         padding: 20px;
         border: 1px solid $borderColor;
     }
+}
+
+#pictureSearch, #makePictureForm, #changePasswordForm, #deleteAccountForm {
+    display: flex;
+    flex-direction: column;
+
+    input, select, textarea {
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        margin: 20px 0 20px 0;
+    }
+
+    #searchTitle {
+        margin-top: 0;
+    }
+}
+
+label {
+    margin-bottom: 0.5em;
+}
+
+input, select, button, textarea {
+    border: 1px solid black;
+    background-color: $buttonBackgroundColor;
+    color: $buttonTextColor;
+    border-radius: 5px;
+    padding: 10px;
+    text-decoration: none;
+    font-size: $formFontSize;
+}
+
+button, .formSubmit, #pictureSubmit {
+    &:hover {
+        background-color: $buttonHoverColor;
+        cursor: pointer;
+    }
+
+    &:active {
+        background-color: $buttonClickColor;
+    }
+}
+
+textarea {
+    resize: none;
+    overflow-y: scroll;
+    min-height: 5em;
 }

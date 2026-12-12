@@ -24,8 +24,9 @@ const DeleteAccountWindow = () => {
     return (
         <div>
             <form id="deleteAccountForm" name="deleteAccountForm" onSubmit={handleDeleteAccount} action="/deleteAccount">
+                <h1>Delete Account</h1>
                 <label htmlFor="pass">Password: </label>
-                <input id="pass" type="password" name="pass" placeholder="retype password"/>
+                <input id="pass" type="password" name="pass" placeholder="Retype password"/>
                 <input className="formSubmit" type="submit" value="Delete account"/>
             </form>
         </div>
@@ -58,12 +59,13 @@ const ChangePasswordWindow = () => {
     return (
         <div>
             <form id="changePasswordForm" name="changePasswordForm" onSubmit={handleChangePassword} action="/changePassword">
+                <h1>Change Password</h1>
                 <label htmlFor="pass">Password: </label>
-                <input id="pass" type="password" name="pass" placeholder="password"/>
+                <input id="pass" type="password" name="pass" placeholder="Password"/>
                 <label htmlFor="newPass">New password: </label>
-                <input id="newPass" type="password" name="newPass" placeholder="new password"/>
+                <input id="newPass" type="password" name="newPass" placeholder="New password"/>
                 <label htmlFor="newPass2">Retype new password: </label>
-                <input id="newPass2" type="password" name="newPass2" placeholder="retype new password"/>
+                <input id="newPass2" type="password" name="newPass2" placeholder="Retype new password"/>
                 <input className="formSubmit" type="submit" value="Change password"/>
             </form>
         </div>
@@ -92,19 +94,20 @@ const handlePictureCreation = async (e, onPictureCreated) => {
 };
 
 // Window for making a picture
-const MakeImageWindow = (props) => {
+const MakePictureWindow = (props) => {
     return (
         <div>
             <form id="makePictureForm" name="makePictureForm" onSubmit={(e) => handlePictureCreation(e, props.onPictureCreated)}>
-                <label htmlFor="pictureName">Name:</label>
-                <input id="pictureName" name="name" type="text"/>
-                <label htmlFor="pictureImage">Image:</label>
+                <h1>Make Picture</h1>
+                <label htmlFor="pictureName">Name</label>
+                <input id="pictureName" name="name" type="text" placeholder="Picture name, default is file name"/>
+                <label htmlFor="pictureImage">Image</label>
                 <input id="pictureImage" name="image" type="file" accept="image/*"/>
-                <label htmlFor="pictureDescription">Description:</label>
-                <textarea id="pictureDescription" name="description"/>
-                <label htmlFor="pictureTags">Tags (comma-separated):</label>
+                <label htmlFor="pictureDescription">Description</label>
+                <textarea id="pictureDescription" name="description" placeholder="Description of picture"/>
+                <label htmlFor="pictureTags">Tags (comma-separated)</label>
                 <input id="pictureTags" name="tags" type="text"/>
-                <input className="formSubmit" type="submit" value="Upload picture" />
+                <input className="formSubmit" type="submit" value="Upload picture"/>
             </form>
         </div>
     );
@@ -155,28 +158,29 @@ const AccountPictureSearch = (props) => {
                 name="pictureSearch"
                 className="pictureSearch"
             >
-                <label htmlFor="pictureName">Name: </label>
+                <h1 id="searchTitle">Search</h1>
+                <label htmlFor="pictureName">Name</label>
                 <input id="pictureName" type="text" name="name" placeholder="Picture name"/>
-                <label htmlFor="pictureTags">Tags: </label>
+                <label htmlFor="pictureTags">Tags</label>
                 <input id="pictureTags" type="text" name="tags" placeholder="Tags, separated by commas"/>
-                <label htmlFor="pictureMinLikes">Minimum Likes: </label>
+                <label htmlFor="pictureMinLikes">Minimum Likes</label>
                 <input id="pictureMinLikes" type="number" min="0" name="minLikes"/>
-                <label htmlFor="pictureDate">Date: </label>
+                <label htmlFor="pictureDate">Date</label>
                 <input id="pictureDate" type="date" name="date"/>
-                <label htmlFor="picturePublicity">Publicity: </label>
+                <label htmlFor="picturePublicity">Publicity</label>
                 <select id="picturePublicity" name="publicity">
                     <option value="">Show All</option>
                     <option value="public">Show Only Public</option>
                     <option value="private">Show Only Private</option>
                 </select>
-                <label htmlFor="pictureDateFilter">Filter: </label>
+                <label htmlFor="pictureDateFilter">Date Filter</label>
                 <select id="pictureDateFilter" name="dateFilter">
                     <option value="">No Date Filter</option>
                     <option value="same">Same Date</option>
                     <option value="before">Before Date</option>
                     <option value="after">After Date</option>
                 </select>
-                <label htmlFor="pictureOrder">Order: </label>
+                <label htmlFor="pictureOrder">Order</label>
                 <select id="pictureOrder" name="order">
                     <option value="dateDescending">Date, Descending</option>
                     <option value="dateAscending">Date, Ascending</option>
@@ -305,11 +309,11 @@ const AccountPictureDetails = (props) => {
                     <h2>{new Date(picture.createdDate).toLocaleString()}</h2>
                     <p>Likes: {picture.likes.length}</p>
                     <form onSubmit={e => {handleAccountPictureEdit(e, props.id, description, tagsInput, isPublic, setPicture, setSaving);}}>
-                        <label htmlFor="pictureDescription">Description:</label>
+                        <label htmlFor="pictureDescription">Description</label>
                         <input id="pictureDescription" type="text" value={description} onChange={e => setDescription(e.target.value)}/>
-                        <label htmlFor="pictureTags">Tags (comma-separated):</label>
+                        <label htmlFor="pictureTags">Tags (comma-separated)</label>
                         <input id="pictureTags" type="text" value={tagsInput} onChange={e => setTagsInput(e.target.value)}/>
-                        <label htmlFor="picturePublic">Public:</label>
+                        <label htmlFor="picturePublic">Public</label>
                         <input id="picturePublic" type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/>
                         <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Submit Edits'}</button>
                     </form>
@@ -346,7 +350,7 @@ const AccountListApp = () => {
         <>
             <div className="sidebar">
                 <AccountPictureSearch triggerReload={triggerReload}/>
-                <MakeImageWindow onPictureCreated={triggerReload}/>
+                <MakePictureWindow onPictureCreated={triggerReload}/>
                 <ChangePasswordWindow/>
                 <DeleteAccountWindow/>
             </div>

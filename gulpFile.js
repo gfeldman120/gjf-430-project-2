@@ -10,7 +10,7 @@ const webpackConfig = require('./webpack.config.js');
 let nodeProcess = null;
 
 const sassTask = (done) => {
-    gulp.src('./scss/style.scss')
+    gulp.src('./scss/*.scss')
         .pipe(sass().on('error', sass.logError))
         .pipe(gulp.dest('./hosted'));
     done();

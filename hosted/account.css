@@ -1,0 +1,105 @@
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#application {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  min-height: 100vh;
+  max-height: 100vh;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "navigation navigation" "sidebar content";
+}
+#application .navigation {
+  grid-area: navigation;
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+}
+#application .navigation .navlink {
+  border: 1px solid black;
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border-radius: 5px;
+  padding: 10px;
+  text-decoration: none;
+  font-size: 1rem;
+}
+#application .navigation .navlink:hover {
+  background-color: rgb(200, 200, 200);
+  cursor: pointer;
+}
+#application .navigation .navlink:active {
+  background-color: rgb(175, 175, 175);
+}
+#application .navigation .navlink:nth-child(2) {
+  margin-left: auto;
+}
+#application .navigation #usingPremiumLabel {
+  padding: 10px 0 10px 0;
+  margin: 0 0 0 auto;
+  text-align: center;
+}
+#application .sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+#application .content {
+  grid-area: content;
+  overflow-y: scroll;
+}
+#application .navigation, #application .sidebar, #application .content {
+  padding: 20px;
+  border: 1px solid black;
+}
+
+#pictureSearch, #makePictureForm, #changePasswordForm, #deleteAccountForm {
+  display: flex;
+  flex-direction: column;
+}
+#pictureSearch input, #pictureSearch select, #pictureSearch textarea, #makePictureForm input, #makePictureForm select, #makePictureForm textarea, #changePasswordForm input, #changePasswordForm select, #changePasswordForm textarea, #deleteAccountForm input, #deleteAccountForm select, #deleteAccountForm textarea {
+  margin-bottom: 10px;
+}
+#pictureSearch h1, #makePictureForm h1, #changePasswordForm h1, #deleteAccountForm h1 {
+  margin: 20px 0 20px 0;
+}
+#pictureSearch #searchTitle, #makePictureForm #searchTitle, #changePasswordForm #searchTitle, #deleteAccountForm #searchTitle {
+  margin-top: 0;
+}
+
+label {
+  margin-bottom: 0.5em;
+}
+
+input, select, button, textarea {
+  border: 1px solid black;
+  background-color: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border-radius: 5px;
+  padding: 10px;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+button:hover, .formSubmit:hover, #pictureSubmit:hover {
+  background-color: rgb(200, 200, 200);
+  cursor: pointer;
+}
+button:active, .formSubmit:active, #pictureSubmit:active {
+  background-color: rgb(175, 175, 175);
+}
+
+textarea {
+  resize: none;
+  overflow-y: scroll;
+  min-height: 5em;
+}

@@ -1,0 +1,29 @@
+@use 'style';
+
+#application {
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "navigation navigation"
+        "content content"
+}
+
+#loginForm, #signupForm {
+    display: flex;
+    margin: auto;
+    flex-direction: column;
+    max-width: 400px;
+
+    input {
+        margin-bottom: 10px;
+    }
+
+    button, .formSubmit {
+        width: 300px;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    h1 {
+        margin: 20px auto 20px auto;
+    }
+}

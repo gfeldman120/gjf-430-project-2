@@ -47,13 +47,14 @@ const LoginWindow = (props) => {
     return (
         <div className="content">
             <form id="loginForm" name="loginForm" onSubmit={handleLogin} action="/login" method="POST" className="mainForm">
+                <h1>Login</h1>
                 <label htmlFor="user">Username: </label>
-                <input id="user" type="text" name="username" placeholder="username"/>
+                <input id="user" type="text" name="username" placeholder="Username"/>
                 <label htmlFor="pass">Password: </label>
-                <input id="pass" type="password" name="pass" placeholder="password"/>
+                <input id="pass" type="password" name="pass" placeholder="Password"/>
                 <input className="formSubmit" type="submit" value="Sign in"/>
+                <button type="button" onClick={() => shared.renderPage(root, <SignupWindow/>)}>Create A New Account</button>
             </form>
-            <button type="button" onClick={() => shared.renderPage(root, <SignupWindow/>)}>Create An Account</button>
         </div>
     );
 }
@@ -63,15 +64,16 @@ const SignupWindow = (props) => {
     return (
         <div className="content">
             <form id="signupForm" name="signupForm" onSubmit={handleSignup} action="/signup" method="POST" className="mainForm">
+                <h1>Create An Account</h1>
                 <label htmlFor="user">Username: </label>
-                <input id="user" type="text" name="username" placeholder="username"/>
+                <input id="user" type="text" name="username" placeholder="Username"/>
                 <label htmlFor="pass">Password: </label>
-                <input id="pass" type="password" name="pass" placeholder="password"/>
-                <label htmlFor="pass2">Password: </label>
-                <input id="pass2" type="password" name="pass2" placeholder="retype password"/>
+                <input id="pass" type="password" name="pass" placeholder="Password"/>
+                <label htmlFor="pass2">Retype Password: </label>
+                <input id="pass2" type="password" name="pass2" placeholder="Retype password"/>
                 <input className="formSubmit" type="submit" value="Create Account"/>
+                <button type="button" onClick={() => shared.renderPage(root, <LoginWindow/>)}>Use An Existing Account</button>
             </form>
-            <button type="button" onClick={() => shared.renderPage(root, <LoginWindow/>)}>Use An Existing Account</button>
         </div>
     );
 }
