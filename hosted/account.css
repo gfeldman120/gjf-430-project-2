@@ -1,20 +1,23 @@
 * {
+  box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
   margin: 0;
   padding: 0;
+  overflow: hidden;
 }
 
 #application {
   margin: 0;
   padding: 0;
   display: grid;
-  min-height: 100vh;
-  max-height: 100vh;
-  grid-template-columns: 300px 1fr;
-  grid-template-rows: auto 1fr;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "navigation navigation" "sidebar content";
 }
 #application .navigation {
@@ -51,15 +54,22 @@ body {
   grid-area: sidebar;
   display: flex;
   flex-direction: column;
-  overflow-y: scroll;
+  min-height: 0;
+  overflow-y: auto;
 }
 #application .content {
   grid-area: content;
-  overflow-y: scroll;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 #application .navigation, #application .sidebar, #application .content {
   padding: 20px;
   border: 1px solid black;
+}
+#application.noSidebar {
+  grid-template-areas: "navigation navigation" "content content";
 }
 
 #pictureSearch, #makePictureForm, #changePasswordForm, #deleteAccountForm {
@@ -130,20 +140,42 @@ textarea {
 }
 
 #pictureList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 10px;
+  columns: auto;
+  column-width: 250px;
+  column-gap: 20px;
   width: 100%;
 }
-#pictureList div > img {
+#pictureList div {
+  display: inline-block;
+  position: relative;
   width: 100%;
-  height: 300px;
-  object-fit: contain;
+  height: 200px;
+  margin-bottom: 10px;
+}
+#pictureList div img {
   border: 1px solid black;
   border-radius: 5px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-#pictureList div > img:hover {
+#pictureList div:hover {
+  z-index: 99;
   cursor: pointer;
+}
+#pictureList div:hover img {
+  background: rgb(255, 255, 255);
+  width: auto;
+  height: auto;
+  min-width: 100%;
+  max-width: 110%;
+  max-height: 300%;
+  object-fit: contain;
 }
 
 #noPictures, #loadingPictures {
@@ -158,13 +190,45 @@ textarea {
 .likeDiv {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  gap: 5px;
 }
 .likeDiv p {
   font-weight: bold;
-  font-size: 100%;
+  font-size: 1.5rem;
+  padding: 0;
+  margin: 0;
 }
 
 .likeButton {
   width: 30px;
   height: 30px;
+}
+
+.pictureDetailsContainer {
+  height: fit-content;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px auto 20px auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px solid black;
+  border-radius: 5px;
+}
+.pictureDetailsContainer .pictureDetailsHeader {
+  padding: 20px;
+  width: 100%;
+  border-bottom: 1px solid black;
+}
+.pictureDetailsContainer .pictureDetails {
+  padding: 20px;
+}
+.pictureDetailsContainer .pictureDetails .detailsImg {
+  border: 1px solid black;
+  border-radius: 5px;
+  max-width: 100%;
+  max-height: 60vh;
+  display: block;
+  margin: 10px auto 10px auto;
 }

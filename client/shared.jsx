@@ -2,6 +2,11 @@
 const React = require('react');
 const { useState, useEffect } = React;
 
+// Toggle the noSidebar class on the application, automatically is removed upon remount
+const removeSidebar = (showSidebar) => {
+    document.getElementById('application').classList.toggle('noSidebar', showSidebar);
+};
+
 // Display a list of pictures and update upon searching
 const PictureList = (props) => {
     const [pictures, setPictures] = useState([]);
@@ -30,13 +35,13 @@ const PictureList = (props) => {
     
     if (loading) {
         return (
-            <h3 id="loadingPictures">Loading pictures</h3>
+            <h3 id="loadingPictures">Loading pictures...</h3>
         );
     }
 
     if(pictures.length === 0) {
         return (
-            <h3 id="noPictures">No pictures found.</h3>
+            <h3 id="noPictures">No pictures found!</h3>
         );
     }
 
@@ -54,7 +59,7 @@ const PictureList = (props) => {
 }
 
 // Link to the main page, reused across both navigation bar versions
-const HomeLink = (props) => {
+const HomeLink = () => {
     return (
         <a className="navlink" href="/mainPage">Home</a>
     );
@@ -252,6 +257,7 @@ const sendPost = async (url, data, handler) => {
 
 // Old export syntax required for ES modules
 export {
+    removeSidebar,
     PictureList,
     renderPage,
     handleJSONOutput,

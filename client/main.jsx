@@ -108,6 +108,10 @@ const handleLike = async (id, setLiked, setLikesCount, setIsLiking) => {
 
 // Show user-facing details of an image, must stay seperate from accountPage due to functionality differences
 const PictureDetails = (props) => {
+    useEffect(() => {
+        shared.removeSidebar(true);
+        return () => shared.removeSidebar(false);
+    }, []);
     // States for loggedIn and isOwner used to determine if like button should display
     const [picture, setPicture] = useState(null);
     const [loggedIn, setLoggedIn] = useState(false);
@@ -173,46 +177,52 @@ const PictureDetails = (props) => {
 
     if(picture) {
         return (
-            <div>
-                <div className="pictureDetailsHeader">
-                    <button type="button" onClick={() => shared.renderPage(root, <ListApp/>)}>Return</button>
-                </div>
-                <div className="pictureDetails">
-                    <h1>{picture.name}</h1>
-                    <img src={picture.image} alt={picture.name}/>
-                    <h2>{picture.username}</h2>
-                    <h2>{picture.createdDate}</h2>
-                    <div className="likeDiv">
-                        {permissionsLoaded && loggedIn && !isOwner && (
-                            <img className="likeButton" src={liked ? "/assets/img/liked.png" : "/assets/img/unliked.png"} alt={liked ? "Unlike" : "Like"} onClick={() => {
-                                // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                                if (!isLiking) {
-                                    handleLike(props.id, setLiked, setLikesCount, setIsLiking);
-                                }
-                                }}
-                                style={{
-                                    cursor: isLiking ? "default" : "pointer",
-                                    opacity: isLiking ? 0.5 : 1
-                                }}
-                            />
-                        )}
-                        <p>{likesCount}</p>
+            <div className="content">
+                <div className="pictureDetailsContainer">
+                    <div className="pictureDetailsHeader">
+                        <button type="button" onClick={() => shared.renderPage(root, <ListApp/>)}>Return</button>
                     </div>
-                    <ul>
-                        {picture.tags.map(tag => <li key={tag}>{tag}</li>)}
-                    </ul>
-                    <p>{picture.description}</p>
+                    <div className="pictureDetails">
+                        <h1>{picture.name}</h1>
+                        <img className="detailsImg" src={picture.image} alt={picture.name}/>
+                        <h2>{picture.username}</h2>
+                        <h2>{new Date(picture.createdDate).toLocaleString("en-US", {year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true})}</h2>
+                        <div className="likeDiv">
+                            {permissionsLoaded && loggedIn && !isOwner ? (
+                                <img className="likeButton" src={liked ? "/assets/img/liked.png" : "/assets/img/unliked.png"} alt={liked ? "Unlike" : "Like"} onClick={() => {
+                                    // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
+                                    if (!isLiking) {
+                                        handleLike(props.id, setLiked, setLikesCount, setIsLiking);
+                                    }
+                                    }}
+                                    style={{
+                                        cursor: isLiking ? "default" : "pointer",
+                                        opacity: isLiking ? 0.5 : 1
+                                    }}
+                                />
+                            ) : (
+                                <img className="likeButton" src="/assets/img/cannotLike.png" alt="Cannot like"/>
+                            )}
+                            <p>{likesCount}</p>
+                        </div>
+                        <ul>
+                            {picture.tags.map(tag => <li key={tag}>{tag}</li>)}
+                        </ul>
+                        <p>{picture.description}</p>
+                    </div>
                 </div>
             </div>
         );
     }
     return (
-        <div>
-            <div className="pictureDetailsHeader">
-                <button type="button" onClick={() => shared.renderPage(root, <ListApp/>)}>Return</button>
-            </div>
-            <div className="pictureDetails">
-                <h2>Loading picture...</h2>
+        <div className="content">
+            <div className="pictureDetailsContainer">
+                <div className="pictureDetailsHeader">
+                    <button type="button" onClick={() => shared.renderPage(root, <ListApp/>)}>Return</button>
+                </div>
+                <div className="pictureDetails">
+                    <h2>Loading picture...</h2>
+                </div>
             </div>
         </div>
     );

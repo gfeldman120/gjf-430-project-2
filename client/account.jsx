@@ -222,7 +222,7 @@ const handleAccountPictureEdit = async (e, id, description, tagsInput, isPublic,
             tags: data.tags,
             public: data.public
         }));
-        shared.handleError('Picture updated successfully!');
+        shared.handleMessage('Picture updated successfully!');
     } catch (err) {
         shared.handleError('Error editing picture!');
     // No matter what happens, ensure saving is done and can be tried again
@@ -261,6 +261,10 @@ const handleDelete = async (id, deleting, setDeleting) => {
 
 // Show all details of an image, must stay seperate from mainPage due to functionality differences
 const AccountPictureDetails = (props) => {
+    useEffect(() => {
+        shared.removeSidebar(true);
+        return () => shared.removeSidebar(false);
+    }, []);
     const [picture, setPicture] = useState(null);
     // States for editable fields
     const [description, setDescription] = useState('');
@@ -298,38 +302,45 @@ const AccountPictureDetails = (props) => {
 
     if(picture) {
         return (
-            <div>
-                <div className="pictureDetailsHeader">
-                    <button type="button" onClick={() => shared.renderPage(root, <AccountListApp/>)}>Return</button>
-                </div>
-                <div className="pictureDetails">
-                    <h1>{picture.name}</h1>
-                    <img src={picture.image} alt={picture.name} />
-                    <h2>{picture.username}</h2>
-                    <h2>{new Date(picture.createdDate).toLocaleString()}</h2>
-                    <p>Likes: {picture.likes.length}</p>
-                    <form onSubmit={e => {handleAccountPictureEdit(e, props.id, description, tagsInput, isPublic, setPicture, setSaving);}}>
-                        <label htmlFor="pictureDescription">Description</label>
-                        <input id="pictureDescription" type="text" value={description} onChange={e => setDescription(e.target.value)}/>
-                        <label htmlFor="pictureTags">Tags (comma-separated)</label>
-                        <input id="pictureTags" type="text" value={tagsInput} onChange={e => setTagsInput(e.target.value)}/>
-                        <label htmlFor="picturePublic">Public</label>
-                        <input id="picturePublic" type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/>
-                        <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Submit Edits'}</button>
-                    </form>
-                    <button type="button" onClick={() => handleDelete(props.id, deleting, setDeleting)} disabled={deleting}>{deleting ? 'Deleting...' : 'Delete Picture'}</button>
+            <div className="content">
+                <div className="pictureDetailsContainer">
+                    <div className="pictureDetailsHeader">
+                        <button type="button" onClick={() => shared.renderPage(root, <AccountListApp/>)}>Return</button>
+                    </div>
+                    <div className="pictureDetails">
+                        <h1>{picture.name}</h1>
+                        <img className="detailsImg" src={picture.image} alt={picture.name} />
+                        <h2>{picture.username}</h2>
+                        <h2>{new Date(picture.createdDate).toLocaleString("en-US", {year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true})}</h2>
+                        <div className="likeDiv">
+                            <img className="likeButton" src="/assets/img/cannotLike.png" alt="Cannot like"/>
+                            <p>{picture.likes.length}</p>
+                        </div>
+                        <form onSubmit={e => {handleAccountPictureEdit(e, props.id, description, tagsInput, isPublic, setPicture, setSaving);}}>
+                            <label htmlFor="pictureDescription">Description</label>
+                            <input id="pictureDescription" type="text" value={description} onChange={e => setDescription(e.target.value)}/>
+                            <label htmlFor="pictureTags">Tags (comma-separated)</label>
+                            <input id="pictureTags" type="text" value={tagsInput} onChange={e => setTagsInput(e.target.value)}/>
+                            <label htmlFor="picturePublic">Public</label>
+                            <input id="picturePublic" type="checkbox" checked={isPublic} onChange={e => setIsPublic(e.target.checked)}/>
+                            <button type="submit" disabled={saving}>{saving ? 'Saving...' : 'Submit Edits'}</button>
+                        </form>
+                        <button type="button" onClick={() => handleDelete(props.id, deleting, setDeleting)} disabled={deleting}>{deleting ? 'Deleting...' : 'Delete Picture'}</button>
+                    </div>
                 </div>
             </div>
         );
     }
 
     return (
-        <div>
-            <div className="pictureDetailsHeader">
-                <button type="button" onClick={() => shared.renderPage(root, <AccountListApp/>)}>Return</button>
-            </div>
-            <div className="pictureDetails">
-                <h2>Loading picture...</h2>
+        <div className="content">
+            <div className="pictureDetailsContainer">
+                <div className="pictureDetailsHeader">
+                    <button type="button" onClick={() => shared.renderPage(root, <AccountListApp/>)}>Return</button>
+                </div>
+                <div className="pictureDetails">
+                    <h2>Loading picture...</h2>
+                </div>
             </div>
         </div>
     );
