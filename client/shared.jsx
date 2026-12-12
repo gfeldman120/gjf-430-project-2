@@ -30,17 +30,13 @@ const PictureList = (props) => {
     
     if (loading) {
         return (
-            <>
-                <h3>Loading pictures</h3>
-            </>
+            <h3 id="loadingPictures">Loading pictures</h3>
         );
     }
 
     if(pictures.length === 0) {
         return (
-            <div className="pictureList">
-                <h3 className="noPictures">No pictures found.</h3>
-            </div>
+            <h3 id="noPictures">No pictures found.</h3>
         );
     }
 

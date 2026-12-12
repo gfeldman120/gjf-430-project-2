@@ -72,8 +72,8 @@ const PictureSearch = (props) => {
                 </select>
                 <label htmlFor="pictureOrder">Order</label>
                 <select id="pictureOrder" name="order">
-                    <option value="dateDescending">Date, Descending</option>
-                    <option value="dateAscending">Date, Ascending</option>
+                    <option value="dateDescending">Date, Newest First</option>
+                    <option value="dateAscending">Date, Oldest First</option>
                     <option value="nameA-Z">Name, A-Z</option>
                     <option value="nameZ-A">Name, Z-A</option>
                 </select>
@@ -112,6 +112,8 @@ const PictureDetails = (props) => {
     const [picture, setPicture] = useState(null);
     const [loggedIn, setLoggedIn] = useState(false);
     const [isOwner, setIsOwner] = useState(false);
+    // Need a state to confirm that permissions loaded to prevent like button from appearing for a second
+    const [permissionsLoaded, setPermissionsLoaded] = useState(false);
     // States for like button, need to update when like button is used (also, updating visual upon component mount)
     const [liked, setLiked] = useState(false);
     const [likesCount, setLikesCount] = useState(0);
@@ -161,6 +163,7 @@ const PictureDetails = (props) => {
                     const likedData = await likedResponse.json();
                     setLiked(likedData.liked);
                 }
+                setPermissionsLoaded(true);
             } catch {
                 shared.handleError("Error loading picture!");
             }
@@ -179,11 +182,19 @@ const PictureDetails = (props) => {
                     <img src={picture.image} alt={picture.name}/>
                     <h2>{picture.username}</h2>
                     <h2>{picture.createdDate}</h2>
-                    <div>
-                        {loggedIn && !isOwner && (
-                            // Background color changing is temporary, idealy should use different images
-                            // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                            <button type="button" onClick={() => handleLike(props.id, setLiked, setLikesCount, setIsLiking)} disabled={isLiking} style={{backgroundColor: liked ? 'blue' : 'red', color: 'white',}}>LIKE</button>
+                    <div className="likeDiv">
+                        {permissionsLoaded && loggedIn && !isOwner && (
+                            <img className="likeButton" src={liked ? "/assets/img/liked.png" : "/assets/img/unliked.png"} alt={liked ? "Unlike" : "Like"} onClick={() => {
+                                // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
+                                if (!isLiking) {
+                                    handleLike(props.id, setLiked, setLikesCount, setIsLiking);
+                                }
+                                }}
+                                style={{
+                                    cursor: isLiking ? "default" : "pointer",
+                                    opacity: isLiking ? 0.5 : 1
+                                }}
+                            />
                         )}
                         <p>{likesCount}</p>
                     </div>

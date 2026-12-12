@@ -182,8 +182,8 @@ const AccountPictureSearch = (props) => {
                 </select>
                 <label htmlFor="pictureOrder">Order</label>
                 <select id="pictureOrder" name="order">
-                    <option value="dateDescending">Date, Descending</option>
-                    <option value="dateAscending">Date, Ascending</option>
+                    <option value="dateDescending">Date, Newest First</option>
+                    <option value="dateAscending">Date, Oldest First</option>
                     <option value="nameA-Z">Name, A-Z</option>
                     <option value="nameZ-A">Name, Z-A</option>
                 </select>
