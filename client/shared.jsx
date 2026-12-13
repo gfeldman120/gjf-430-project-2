@@ -86,7 +86,7 @@ const handleMakePremium = async (setPremium) => {
 }
 
 // Navigation bar, consistent across all screens
-const Navigation = (props) => {
+const Navigation = () => {
     const [loggedIn, setLoggedIn] = useState(false);
     const [isPremium, setPremium] = useState(null);
 
@@ -128,25 +128,31 @@ const Navigation = (props) => {
         // Only show premium button if not already premium
         return (
             <nav className="navigation">
-                <HomeLink/>
-                {isPremium === false && (
-                    // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                    <button type="button" className="navlink" onClick={() => handleMakePremium(setPremium)}>Upgrade to Premium</button>
-                )}
-                {isPremium === true && (
-                    // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                    <p id="usingPremiumLabel">(Using Premium Account)</p>
-                )}
-                <a className="navlink" href="/accountPage">Account</a>
-                <a className="navlink" href="/logout">Log out</a>
+                <HomeLink className="navLeft"/>
+                <h1 className="pageTitle">{document.title}</h1>
+                <div className="navRight">
+                    {isPremium === false && (
+                        // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
+                        <button type="button" className="navlink" onClick={() => handleMakePremium(setPremium)}>Upgrade to Premium</button>
+                    )}
+                    {isPremium === true && (
+                        // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
+                        <p id="usingPremiumLabel">(Using Premium Account)</p>
+                    )}
+                    <a className="navlink" href="/accountPage">Account</a>
+                    <a className="navlink" href="/logout">Log out</a>
+                </div>
             </nav>
         );
     }
     else {
         return (
             <nav className="navigation">
-                <HomeLink/>
-                <a className="navlink" id="loginButton" href="/loginPage">Login/Signup</a>
+                <HomeLink className="navLeft"/>
+                <h1 className="pageTitle">{document.title}</h1>
+                <div className="navRight">
+                    <a className="navlink" id="loginButton" href="/loginPage">Login/Signup</a>
+                </div>
             </nav>
         );
     }

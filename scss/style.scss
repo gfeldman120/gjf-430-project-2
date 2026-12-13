@@ -1,10 +1,14 @@
-$borderColor: black;
+// Main colors
+$sidebarColor: rgb(235, 235, 235);
+$mainColor: rgb(180, 180, 180);
 
-// Base button colors
+// Misc variables
+$borderColor: black;
+$shadow: black;
 $buttonTextColor: rgb(0, 0, 0);
 $buttonBackgroundColor: rgb(255, 255, 255);
-$buttonHoverColor: rgb(200, 200, 200);
-$buttonClickColor: rgb(175, 175, 175);
+$buttonHoverColor: rgb(230, 230, 230);
+$buttonClickColor: rgb(200, 200, 200);
 $imageBackgroundColor: rgb(255, 255, 255);
 $normalFont: Arial, Helvetica, sans-serif;
 $formFontSize: 0.8rem;
@@ -36,11 +40,33 @@ body {
 
     .navigation {
         grid-area: navigation;
-        display: flex;
-        flex-direction: row;
-        column-gap: 20px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        box-shadow: 0px 3px 5px $shadow;
+        z-index: 3;
+        background: white;
+
+        .navLeft {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .pageTitle {
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        .navRight {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            column-gap: 20px;
+        }
 
         .navlink {
+            width: fit-content;
             border: 1px solid $borderColor;
             background-color: $buttonBackgroundColor;
             color: $buttonTextColor;
@@ -51,22 +77,18 @@ body {
 
             &:hover {
                 background-color: $buttonHoverColor;
+                box-shadow: 0px 3px 3px $shadow;
                 cursor: pointer;
             }
 
             &:active {
                 background-color: $buttonClickColor;
             }
-
-            // Put the 2nd element and onwards on the right
-            &:nth-child(2) {
-                margin-left: auto;
-            }
         }
 
         #usingPremiumLabel {
-            padding: 10px 0 10px 0;
-            margin: 0 0 0 auto;
+            padding: 10px 0;
+            margin: 0;
             text-align: center;
         }
     }
@@ -77,6 +99,9 @@ body {
         flex-direction: column;
         min-height: 0;
         overflow-y: auto;
+        background: $sidebarColor;
+        z-index: 2;
+        box-shadow: 3px 0px 5px $shadow;
     }
 
     .content {
@@ -85,11 +110,12 @@ body {
         min-width: 0;
         overflow-y: auto;
         overflow-x: hidden;
+        background: $mainColor;
     }
 
     .navigation, .sidebar, .content {
         padding: 20px;
-        border: 1px solid $borderColor;
+        // border: 1px solid $borderColor;
     }
 
     &.noSidebar {
@@ -133,6 +159,7 @@ input, select, button, textarea {
 button, .formSubmit, #pictureSubmit {
     &:hover {
         background-color: $buttonHoverColor;
+        box-shadow: 0px 3px 3px $shadow;
         cursor: pointer;
     }
 
@@ -155,7 +182,7 @@ textarea {
     font-size: 2rem;
     width: auto;
     height: auto;
-    border: 1px solid black;
+    border: 1px solid $borderColor;
     border-radius: 5px;
     font-weight: bold;
 
@@ -178,6 +205,7 @@ textarea {
     column-width: 250px;
     column-gap: 20px;
     width: 100%;
+    z-index: 3;
 
     div {
         display: inline-block;
@@ -187,6 +215,7 @@ textarea {
         margin-bottom: 10px;
 
         img {
+            background: white;
             border: 1px solid $borderColor;
             border-radius: 5px;
             position: absolute;
@@ -201,17 +230,20 @@ textarea {
 
         // On hover, expand image
         &:hover {
-            z-index: 10;
             cursor: pointer;
+            z-index: 99;
 
             img {
-                background: $imageBackgroundColor;
+                background: white;
+                border: 1px solid $borderColor;
+                border-radius: 25px;
                 width: auto;
                 height: auto;
                 min-width: 100%;
                 max-width: 110%;
                 max-height: 300%;
                 object-fit: contain;
+                border-radius: 0px;
             }
         }
     }
@@ -255,17 +287,24 @@ textarea {
     flex-direction: column;
     border: 1px solid $borderColor;
     border-radius: 5px;
+    box-shadow: 0px 0px 5px $shadow;
 
     .pictureDetailsHeader {
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
         padding: 20px;
         width: 100%;
         border-bottom: 1px solid $borderColor;
         display: flex;
         justify-content: space-between;
+        background: white;
     }
 
     .pictureDetails {
         padding: 20px;
+        background: $sidebarColor;
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
 
         h1 {
             padding-top: 0;
@@ -273,7 +312,7 @@ textarea {
         }
 
         .detailsImg {
-            background: $imageBackgroundColor;
+            background: white;
             border: 1px solid $borderColor;
             border-radius: 5px;
             max-width: 100%;
@@ -325,6 +364,7 @@ textarea {
         }
 
         .detailsDescription {
+            background: white;
             padding: 10px;
             border: 1px solid $borderColor;
             border-radius: 5px;
