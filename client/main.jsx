@@ -185,30 +185,32 @@ const PictureDetails = (props) => {
                     <div className="pictureDetails">
                         <h1>{picture.name}</h1>
                         <img className="detailsImg" src={picture.image} alt={picture.name}/>
-                        <h2>{picture.username}</h2>
-                        <h2>{new Date(picture.createdDate).toLocaleString("en-US", {year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true})}</h2>
-                        <div className="likeDiv">
-                            {permissionsLoaded && loggedIn && !isOwner ? (
-                                <img className="likeButton" src={liked ? "/assets/img/liked.png" : "/assets/img/unliked.png"} alt={liked ? "Unlike" : "Like"} onClick={() => {
-                                    // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
-                                    if (!isLiking) {
-                                        handleLike(props.id, setLiked, setLikesCount, setIsLiking);
-                                    }
-                                    }}
-                                    style={{
-                                        cursor: isLiking ? "default" : "pointer",
-                                        opacity: isLiking ? 0.5 : 1
-                                    }}
-                                />
-                            ) : (
-                                <img className="likeButton" src="/assets/img/cannotLike.png" alt="Cannot like"/>
-                            )}
-                            <p>{likesCount}</p>
+                        <div className="detailsLine">
+                            <h2>Uploaded by {picture.username}</h2>
+                            <div className="likeDiv">
+                                {permissionsLoaded && loggedIn && !isOwner ? (
+                                    <img className="likeButton" src={liked ? "/assets/img/liked.png" : "/assets/img/unliked.png"} alt={liked ? "Unlike" : "Like"} onClick={() => {
+                                        // Works due to conditional rendering: https://react.dev/learn/conditional-rendering
+                                        if (!isLiking) {
+                                            handleLike(props.id, setLiked, setLikesCount, setIsLiking);
+                                        }
+                                        }}
+                                        style={{
+                                            cursor: isLiking ? "default" : "pointer",
+                                            opacity: isLiking ? 0.5 : 1
+                                        }}
+                                    />
+                                ) : (
+                                    <img className="likeButton" src="/assets/img/cannotLike.png" alt="Cannot like"/>
+                                )}
+                                <p>{likesCount}</p>
+                            </div>
                         </div>
+                        <h3>Uploaded on {new Date(picture.createdDate).toLocaleString("en-US", {year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true})}</h3>
                         <ul>
                             {picture.tags.map(tag => <li key={tag}>{tag}</li>)}
                         </ul>
-                        <p>{picture.description}</p>
+                        <p className="detailsDescription">{picture.description}</p>
                     </div>
                 </div>
             </div>
